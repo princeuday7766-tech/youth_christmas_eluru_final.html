@@ -4,287 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Youth Christmas — St. Paul's Lutheran Church, Eluru</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --navy: #0E1E38;
-      --navy-dark: #071122;
-      --navy-card: #14284A;
-      --gold: #D4AF37;
-      --gold-light: #F2D675;
-      --cream: #FAF7F0;
-      --ink: #132033;
-      --muted: #5B6B82;
-      --border: rgba(212, 175, 55, 0.28);
-    }
+    :root { --navy: #0E1E38; --navy-dark: #071122; --navy-card: #14284A; --gold: #D4AF37; --gold-light: #F2D675; --cream: #FAF7F0; --ink: #132033; --muted: #5B6B82; --border: rgba(212, 175, 55, 0.28); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    header.hero {
-      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, #1D355E 100%);
-      color: #fff;
-      padding: 24px 18px 34px;
-      border-bottom: 4px solid var(--gold);
-    }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+    header.hero { background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, #1D355E 100%); color: #fff; padding: 24px 18px 34px; border-bottom: 4px solid var(--gold); }
     .wrap { max-width: 860px; margin: 0 auto; }
-    .hero-banner-wrap {
-      margin-bottom: 22px;
-      text-align: center;
-    }
-    .hero-main-img {
-      width: 100%;
-      max-width: 720px;
-      border-radius: 16px;
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      display: block;
-      margin: 0 auto;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(24px, 5vw, 40px);
-      color: var(--gold-light);
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-    .church-sub {
-      font-size: clamp(14px, 2.8vw, 18px);
-      font-weight: 600;
-      color: #fff;
-    }
-    .loc-sub {
-      font-size: 13px;
-      color: #CBD5E1;
-      margin-top: 2px;
-    }
-    .event-banner {
-      margin-top: 18px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .event-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(20px, 4vw, 28px);
-      color: #fff;
-      letter-spacing: 0.6px;
-    }
-    .nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .nav-pills a {
-      text-decoration: none;
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: rgba(7, 17, 34, 0.55);
-    }
+    .hero-banner-wrap { margin-bottom: 22px; text-align: center; }
+    .hero-main-img { width: 100%; max-width: 720px; border-radius: 16px; border: 2px solid var(--gold); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); display: block; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold); color: var(--gold-light); padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-family: 'Cinzel', serif; font-size: clamp(24px, 5vw, 40px); color: var(--gold-light); line-height: 1.15; margin-bottom: 6px; }
+    .church-sub { font-size: clamp(14px, 2.8vw, 18px); font-weight: 600; color: #fff; }
+    .loc-sub { font-size: 13px; color: #CBD5E1; margin-top: 2px; }
+    .event-banner { margin-top: 18px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .event-title { font-family: 'Cinzel', serif; font-size: clamp(20px, 4vw, 28px); color: #fff; letter-spacing: 0.6px; }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .nav-pills a { text-decoration: none; color: var(--gold-light); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; background: rgba(7, 17, 34, 0.55); }
     section { padding: 28px 18px; }
-    .sec-title {
-      font-family: 'Cinzel', serif;
-      font-size: 22px;
-      color: var(--navy);
-      margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(14, 30, 56, 0.06);
-    }
-    .leadership-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .leader-card {
-      background: var(--navy);
-      color: #fff;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-    }
-    .leader-role {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy-dark);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .leader-name {
-      font-family: 'Cinzel', serif;
-      font-size: 19px;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-    }
+    .sec-title { font-family: 'Cinzel', serif; font-size: 22px; color: var(--navy); margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 6px 20px rgba(14, 30, 56, 0.06); }
+    .leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .leader-card { background: var(--navy); color: #fff; border: 2px solid var(--gold); border-radius: 14px; padding: 18px; text-align: center; }
+    .leader-role { display: inline-block; background: var(--gold); color: var(--navy-dark); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px; }
+    .leader-name { font-family: 'Cinzel', serif; font-size: 19px; color: var(--gold-light); margin-bottom: 4px; }
     .leader-desc { font-size: 13.5px; color: #E2E8F0; }
-    .prog-list { list-style: none; counter-reset: prog; }
-    .prog-item {
-      display: flex;
-      gap: 12px;
-      padding: 10px 8px;
-      border-bottom: 1px dashed #D8DFEA;
-      align-items: baseline;
-    }
+    .prog-list { list-style: none; }
+    .prog-item { display: flex; gap: 12px; padding: 10px 8px; border-bottom: 1px dashed #D8DFEA; align-items: baseline; }
     .prog-item:last-child { border-bottom: none; }
-    .prog-num {
-      min-width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .prog-num { min-width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold-light); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .prog-main { font-weight: 600; color: var(--ink); }
     .prog-by { color: var(--muted); font-weight: 500; margin-left: 4px; }
     .song-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .song-tab {
-      border: 1px solid var(--navy);
-      background: #fff;
-      color: var(--navy);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .song-tab.active {
-      background: var(--navy);
-      color: var(--gold-light);
-      border-color: var(--gold);
-    }
-    .song-panel {
-      display: none;
-      background: var(--navy-dark);
-      color: #F8FAFC;
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 20px;
-      font-family: 'Noto Sans Telugu', sans-serif;
-      white-space: pre-line;
-      font-size: 16px;
-      line-height: 1.85;
-    }
+    .song-tab { border: 1px solid var(--navy); background: #fff; color: var(--navy); padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .song-tab.active { background: var(--navy); color: var(--gold-light); border-color: var(--gold); }
+    .song-panel { display: none; background: var(--navy-dark); color: #F8FAFC; border: 2px solid var(--gold); border-radius: 14px; padding: 20px; font-family: 'Noto Sans Telugu', sans-serif; white-space: pre-line; font-size: 16px; line-height: 1.85; }
     .song-panel.active { display: block; }
     .thanks-list { list-style: none; }
-    .thanks-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid #E5E7EB;
-      font-size: 14.5px;
-    }
+    .thanks-list li { padding: 10px 0; border-bottom: 1px solid #E5E7EB; font-size: 14.5px; }
     .thanks-list li:last-child { border-bottom: none; }
-    .committee-sublist {
-      margin-top: 6px;
-      padding-left: 20px;
-      color: var(--ink);
-    }
-    .committee-sublist li {
-      padding: 3px 0;
-      border-bottom: none;
-    }
-    .youth-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .youth-col h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 17px;
-      color: var(--navy);
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--gold);
-    }
+    .committee-sublist { margin-top: 6px; padding-left: 20px; color: var(--ink); }
+    .committee-sublist li { padding: 3px 0; border-bottom: none; }
+    .youth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .youth-col h3 { font-family: 'Cinzel', serif; font-size: 17px; color: var(--navy); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--gold); }
     .youth-col ol { padding-left: 20px; }
     .youth-col li { padding: 4px 0; font-size: 14.5px; }
-    .welcome-box {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-card) 100%);
-      color: #fff;
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
-    }
-    .welcome-box h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-light);
-      font-size: 21px;
-      margin-bottom: 8px;
-    }
-    .names-inline {
-      margin-top: 12px;
-      font-size: 13.5px;
-      color: #E2E8F0;
-      line-height: 1.8;
-    }
-    footer {
-      background: var(--navy-dark);
-      color: #94A3B8;
-      text-align: center;
-      padding: 18px;
-      font-size: 12.5px;
-    }
+    .welcome-box { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-card) 100%); color: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 22px; text-align: center; }
+    .welcome-box h3 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 21px; margin-bottom: 8px; }
+    .names-inline { margin-top: 12px; font-size: 13.5px; color: #E2E8F0; line-height: 1.8; }
+    footer { background: var(--navy-dark); color: #94A3B8; text-align: center; padding: 18px; font-size: 12.5px; }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <!-- MAIN STARTING HIGHLIGHT IMAGE -->
       <div class="hero-banner-wrap">
         <img src="D1.png" alt="Youth Christmas Highlight" class="hero-main-img">
       </div>
-
-      <!-- HEADING & EVENT DETAILS -->
       <div class="badge">Digital Program &amp; Songbook</div>
       <h1>St. Paul's Lutheran Church</h1>
       <div class="church-sub">Reserve Police Lines, Eluru</div>
@@ -305,8 +84,6 @@
       </nav>
     </div>
   </header>
-
-  <!-- CHURCH ADMINISTRATION & GUEST SPEAKER -->
   <section id="leadership">
     <div class="wrap">
       <h2 class="sec-title">Church Administration &amp; Guest Speaker</h2>
@@ -326,7 +103,16 @@
       </div>
     </div>
   </section>
-
-  <!-- PROGRAM SHEET -->
   <section id="program">
     <div class="wrap">
+      <h2 class="sec-title">Program Sheet</h2>
+      <div class="card">
+        <ul class="prog-list">
+          <li class="prog-item"><span class="prog-num">1</span><div class="prog-main">Honour Guest <span class="prog-by">— Rev. V. Milton</span></div></li>
+          <li class="prog-item"><span class="prog-num">2</span><div class="prog-main">Praramba Pradhana <span class="prog-by">— D. Rohitha Franklin</span></div></li>
+          <li class="prog-item"><span class="prog-num">3</span><div class="prog-main">Special Song 1 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">4</span><div class="prog-main">Bible Reading (Old Testament: Yeshaya 9:6, 7) <span class="prog-by">— Mrudhula</span></div></li>
+          <li class="prog-item"><span class="prog-num">5</span><div class="prog-main">Special Song 2 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">6</span><div class="prog-main">Bible Reading (New Testament: Hebrews 1:1–6) <span class="prog-by">— Samhitha Franklin</span></div></li>
+          <li class="prog-item"><span class="prog-num">7</span><div class="prog-main">Special Song 3 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">8</span><div class="prog-main">Suvartha Patyabagam (Luke 2:8–14)</div></li>
