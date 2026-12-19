@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Christmas — St. Paul's Lutheran Church, Eluru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0E1E38;
+      --navy-dark: #071122;
+      --navy-card: #14284A;
+      --gold: #D4AF37;
+      --gold-light: #F2D675;
+      --cream: #FAF7F0;
+      --ink: #132033;
+      --muted: #5B6B82;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header.hero {
+      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, #1D355E 100%);
+      color: #fff;
+      padding: 28px 18px 34px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 5vw, 40px);
+      color: var(--gold-light);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .church-sub {
+      font-size: clamp(14px, 2.8vw, 18px);
+      font-weight: 600;
+      color: #fff;
+    }
+    .loc-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+    .event-banner {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 4vw, 28px);
+      color: #fff;
+      letter-spacing: 0.6px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(7, 17, 34, 0.55);
+    }
+    section { padding: 28px 18px; }
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(14, 30, 56, 0.06);
+    }
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .leader-card {
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .leader-role {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .leader-name {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .leader-desc { font-size: 13.5px; color: #E2E8F0; }
+    .prog-list { list-style: none; counter-reset: prog; }
+    .prog-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px dashed #D8DFEA;
+      align-items: baseline;
+    }
+    .prog-item:last-child { border-bottom: none; }
+    .prog-num {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .prog-main { font-weight: 600; color: var(--ink); }
+    .prog-by { color: var(--muted); font-weight: 500; margin-left: 4px; }
+    .song-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .song-tab {
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .song-tab.active {
+      background: var(--navy);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+    .song-panel {
+      display: none;
+      background: var(--navy-dark);
+      color: #F8FAFC;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      font-family: 'Noto Sans Telugu', sans-serif;
+      white-space: pre-line;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .song-panel.active { display: block; }
+    .thanks-list { list-style: none; }
+    .thanks-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid #E5E7EB;
+      font-size: 14.5px;
+    }
+    .thanks-list li:last-child { border-bottom: none; }
+    .youth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .youth-col h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .youth-col ol { padding-left: 20px; }
+    .youth-col li { padding: 4px 0; font-size: 14.5px; }
+    .welcome-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-card) 100%);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+    .welcome-box h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+    .names-inline {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      line-height: 1.8;
+    }
+    footer {
+      background: var(--navy-dark);
+      color: #94A3B8;
+      text-align: center;
+      padding: 18px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">Digital Program &amp; Songbook</div>
+      <h1>St. Paul's Lutheran Church</h1>
+      <div class="church-sub">Reserve Police Lines, Eluru</div>
+      <div class="loc-sub">Andhra Pradesh, India</div>
+      <div class="event-banner">
+        <div>
+          <div style="font-size:12px;color:var(--gold-light);letter-spacing:1.2px;text-transform:uppercase;font-weight:700;">Special Celebration</div>
+          <div class="event-title">Youth Christmas</div>
+        </div>
+        <div style="font-size:13px;color:#E2E8F0;">Scan QR • Program • Songs • Youth Directory</div>
+      </div>
+      <nav class="nav-pills">
+        <a href="#leadership">Leadership</a>
+        <a href="#program">Program Sheet</a>
+        <a href="#songs">Songs (1–3)</a>
+        <a href="#thanks">Special Thanks</a>
+        <a href="#youth">Youth Members</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="leadership">
+    <div class="wrap">
+      <h2 class="sec-title">Church Administration &amp; Guest Speaker</h2>
+      <div class="leadership-grid">
+        <div class="leader-card">
+          <span class="leader-role">Parish Pastor (Honour Guest)</span>
+          <div class="leader-name">Rev. Dr. V. Milton</div>
+          <div class="leader-desc">St. Paul's Lutheran Church, Reserve Police Lines, Eluru</div>
+        </div>
+        <div class="leader-card">
+          <span class="leader-role">Guest Speaker</span>
+          <div class="leader-name">Rev. V. Samuel, B.Th., B.D.</div>
+          <div class="leader-desc">Kothapalem Parish — Christmas Message</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap">
+      <h2 class="sec-title">Program Sheet</h2>
+      <div class="card">
+        <ul class="prog-list">
+          <li class="prog-item"><span class="prog-num">1</span><div class="prog-main">Honour Guest <span class="prog-by">— Rev. V. Milton</span></div></li>
+          <li class="prog-item"><span class="prog-num">2</span><div class="prog-main">Praramba Pradhana <span class="prog-by">— D. Rohitha Franklin</span></div></li>
+          <li class="prog-item"><span class="prog-num">3</span><div class="prog-main">Special Song 1 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">4</span><div class="prog-main">Bible Reading (Old Testament: Yeshaya 9:6, 7) <span class="prog-by">— Mrudhula</span></div></li>
+          <li class="prog-item"><span class="prog-num">5</span><div class="prog-main">Special Song 2 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">6</span><div class="prog-main">Bible Reading (New Testament: Hebrews 1:1–6) <span class="prog-by">— Samhitha Franklin</span></div></li>
+          <li class="prog-item"><span class="prog-num">7</span><div class="prog-main">Special Song 3 <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">8</span><div class="prog-main">Suvartha Patyabagam (Luke 2:8–14)</div></li>
+          <li class="prog-item"><span class="prog-num">9</span><div class="prog-main">Memory Verses <span class="prog-by">— Youth Members</span></div></li>
+          <li class="prog-item"><span class="prog-num">10</span><div class="prog-main">Special Song <span class="prog-by">— Youth Choir</span></div></li>
+          <li class="prog-item"><span class="prog-num">11</span><div class="prog-main">Christmas Message <span class="prog-by">— Rev. V. Samuel</span></div></li>
+          <li class="prog-item"><span class="prog-num">12</span><div class="prog-main">Skit <span class="prog-by">— Youth</span></div></li>
+          <li class="prog-item"><span class="prog-num">13</span><div class="prog-main">Special Song <span class="prog-by">— Franklin's Family</span></div></li>
+          <li class="prog-item"><span class="prog-num">14</span><div class="prog-main">Dance Performances <span class="prog-by">— 1) Girls, 2) Boys</span></div></li>
+          <li class="prog-item"><span class="prog-num">15</span><div class="prog-main">Snacks Distribution Song <span class="prog-by">— Pallavi &amp; Leena Jessy</span></div></li>
+          <li class="prog-item"><span class="prog-num">16</span><div class="prog-main">Vote of Thanks <span class="prog-by">— Joseph Anthony</span></div></li>
+          <li class="prog-item"><span class="prog-num">17</span><div class="prog-main">Ending Prayer <span class="prog-by">— Rev. V. Milton</span></div></li>
+          <li class="prog-item"><span class="prog-num">18</span><div class="prog-main">Carols <span class="prog-by">— Youth Members</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="songs">
+    <div class="wrap">
+      <h2 class="sec-title">Songs for Youth Christmas</h2>
+      <div class="song-tabs">
+        <button class="song-tab active" onclick="showSong(0)">Song 1 — రారె గొల్లవారలారా</button>
+        <button class="song-tab" onclick="showSong(1)">Song 2 — వచ్చింది క్రిస్మస్ వచ్చింది</button>
+        <button class="song-tab" onclick="showSong(2)">Song 3 — మహారాజు పుట్టెనమ్మా</button>
+      </div>
+      <div class="song-panel active">రారె గొల్లవారలారా
+నేటి రాత్రి బెత్లేహేము నూర జేరి
+మోక్షదూత కోరి దెల్పెను
+క్రీస్తువారి జాడ కన్నులారా జూతము వేగ
+||రారె గొల్లవారలారా||
+
+పుట్టు చావులు లేనివాడట
+పశుల తొట్టి లో పరుండె నేడట |2|
+ఎట్టి వారలను జే పట్టి పాపము లూడ
+గొట్టి మోక్షపు త్రోవన్ బెట్టు వాడట వేగ
+|| రారె గొల్లవారలారా||
+
+బహుకాలమాయెను వింటిమి
+నేడు మహికి వచ్చుట కను గొంటిమి |2|
+విహితము తోడ సేవించి వత్తము మోక్ష
+మహితుని గని దుఃఖ రహితులమవుదము
+|| రారె గొల్లవారలారా||</div>
+      <div class="song-panel">వచ్చింది క్రిస్మస్ వచ్చింది తెచ్చింది పండుగ తెచ్చింది
+వచ్చింది క్రిస్మస్ వచ్చింది తెచ్చింది రక్షణ తెచ్చింది (2)
+ఊరువాడ పల్లెపల్లెలోన ఆనందమే ఎంతో సంతోషమే (2)
+మన చీకటి బ్రతుకులలోన ప్రభు యేసు జన్మించెను (2)
+రారండోయ్ వేడుక చేద్దాం కలిసి రారండోయ్ పండుగ చేద్దాం (2)
+వచ్చింది (2)
+
+1. దావీదు పట్టణములో భేత్లేహేము గ్రామములో
+కన్యమరియ గర్భమునందు బాలుడిగా జన్మించెను(2)
+అంధకారమే తొలగిపోయెను చికుచింతలే తీరిపోయెను (2)
+మన చీకటి బ్రతుకులలోన ప్రభు యేసు జన్మించెను (2)
+రారండోయ్ వేడుక చేద్దాం కలిసి రారండోయ్ పండుగ చేద్దాం (2)
+వచ్చింది (2)
+
+2. ఆకాశంలో ఒక ధూత పలికింది శుభవార్త
+మనకొరకు రక్షకుడేసు ధీనునిగ పుట్టాడని (2)
+పాపశాపమే తొలగించుటకు గొప్పరక్షణ మనకిచ్చుటకు
+మన చీకటి బ్రతుకులలోన ప్రభు యేసు జన్మించెను (2)
+రారండోయ్ వేడుక చేద్దాం కలిసి రారండోయ్ పండుగ చేద్దాం (2)
+వచ్చింది (2)</div>
+      <div class="song-panel">పల్లవి:
+మహారాజు పుట్టెనమ్మా సందడి రారాజు రాజు వచ్చెనయ్యా సందడి (2)
+బెత్లహేము పురములోన పశువుల పాకలోన దూతలంతా
+వచ్చిరి పరవసించి పాడిరి (2)
+హల్లెలూయ రారాజు పుట్టెను
+హల్లెలూయ మహారాజు వచ్చెను
+
+చరణం 1:
+పశువుల పాకలోన మరియమ్మ తనయుడై దేవాది దేవుడు పుట్టెనంట (2)
+రక్షకుడు వచ్చెనని దూత చెప్పెను, గొల్లలంతా చూసిరి కనుల పండుగాయెను (2)
+హల్లెలూయ రారాజు పుట్టెను
+హల్లెలూయ మహారాజు వచ్చెను
+
+చరణం 2:
+తార పుట్టెను ఆకాశమందున జ్ఞానులంతా చూసిరి పరవసించిపోయిరి (2)
+బంగారం సాంబ్రాణి బోలములతో ఆయనకు అర్పించి పూజించిరి (2)
+హల్లెలూయ రారాజు పుట్టెను
+హల్లెలూయ మహారాజు వచ్చెను
+
+చరణం 3:
+మహిమను విడిచి మార్గమై వచ్చెను సర్వమానవాలిని రక్షింపవచ్చెను (2)
+ఇమ్మానుయేలు బాలుడై పుట్టెను వేవేల దూతలు స్తుతించి పాడిరి (2)
+హల్లెలూయ రారాజు పుట్టెను
+హల్లెలూయ మహారాజు వచ్చెను</div>
+    </div>
+  </section>
+
+  <section id="thanks">
+    <div class="wrap">
+      <h2 class="sec-title">Special Thanks</h2>
+      <div class="card">
+        <ul class="thanks-list">
+          <li><strong>Heads of Church Committees:</strong> Sincere gratitude to all Committee Heads of St. Paul's Lutheran Church (names in order to be added).</li>
+          <li><strong>Special Supporters:</strong> CH. Rajendra Prasad Garu &amp; CH. Lalitha Garu.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="youth">
+    <div class="wrap">
+      <h2 class="sec-title">Youth Members Directory</h2>
+      <div class="card youth-grid">
+        <div class="youth-col">
+          <h3>Boys (14)</h3>
+          <ol>
+            <li>B. Uday Raj</li>
+            <li>Theophillas</li>
+            <li>Chandu Srikanth</li>
+            <li>Joseph Anthony</li>
+            <li>Prazwal</li>
+            <li>Robin Son</li>
+            <li>Sanjay</li>
+            <li>Ajit Kamal</li>
+            <li>Praneeth</li>
+            <li>G. Cecil</li>
+            <li>Jeevan</li>
+            <li>Videep</li>
+            <li>Samuel</li>
+            <li>Stephen</li>
+          </ol>
+        </div>
+        <div class="youth-col">
+          <h3>Girls (10)</h3>
+          <ol>
+            <li>G. Leena</li>
+            <li>Jerusha</li>
+            <li>Tinkku</li>
+            <li>Pallavi</li>
+            <li>Jessy</li>
+            <li>Indhu</li>
+            <li>Divya</li>
+            <li>Mrudhula</li>
+            <li>D. Rohitha</li>
+            <li>Samhitha</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="welcome-box" style="margin-top:18px;">
+        <h3>Welcome Greeting from All Youth Members</h3>
+        <p style="font-size:14.5px;">Warm Christmas greetings and a joyful welcome to everyone joining Youth Christmas at St. Paul's Lutheran Church, Reserve Police Lines, Eluru!</p>
+        <div class="names-inline">
+          B. Uday Raj • Theophillas • Chandu Srikanth • Joseph Anthony • Prazwal • Robin Son • Sanjay • Ajit Kamal • Praneeth • G. Cecil • Jeevan • Videep • Samuel • Stephen • G. Leena • Jerusha • Tinkku • Pallavi • Jessy • Indhu • Divya • Mrudhula • D. Rohitha • Samhitha
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    St. Paul's Lutheran Church • Reserve Police Lines, Eluru • Youth Christmas
+  </footer>
+
+  <script>
+    function showSong(idx) {
+      document.querySelectorAll('.song-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.song-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    }
+  </script>
+</body>
+</html>
